@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROFESSOR - Dashboard</title>
+  
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    
+    /* LIGHT THEME (LANDING PAGE) */
+    .light-theme { background-color: #f7f7f8; color: #111827; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    .light-theme header { width: 100%; max-width: 800px; display: flex; justify-content: space-between; align-items: center; padding: 12px 0; margin-bottom: 40px; }
+    .logo-container { display: flex; align-items: center; gap: 10px; }
+    .logo-icon { background-color: #4f46e5; color: white; width: 40px; height: 40px; border-radius: 8px; display: flex; justify-content: center; align-items: center; }
+    .logo-text { font-size: 20px; font-weight: 800; }
+    .nav-buttons { display: flex; gap: 16px; }
+    .login-btn { background: none; border: none; font-weight: 600; cursor: pointer; }
+    .signup-btn { background-color: #0f172a; color: white; padding: 10px 20px; border-radius: 20px; border: none; font-weight: 600; cursor: pointer; }
+    .hero-section { text-align: center; max-width: 600px; margin-top: 20px; }
+    .hero-title { font-size: 42px; font-weight: 800; margin-bottom: 24px; }
+    .hero-subtitle { font-size: 18px; color: #64748b; margin-bottom: 36px; }
+    .btn-primary { background-color: #3b82f6; color: white; border: none; padding: 16px 32px; border-radius: 30px; font-size: 16px; font-weight: 600; cursor: pointer; }
+
+    /* DARK THEME (DASHBOARD PAGE) */
+    #dashboardView { display: none; background-color: #09090b; color: #ffffff; min-height: 100vh; padding: 20px; }
+    .dash-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #27272a; margin-bottom: 30px; }
+    .dash-left { display: flex; align-items: center; gap: 24px; }
+    .dash-links { display: flex; gap: 16px; font-size: 14px; color: #a1a1aa; }
+    .dash-links span { cursor: pointer; }
+    .dash-links span.active { color: #fff; font-weight: 600; }
+    .dash-right { display: flex; align-items: center; gap: 12px; }
+    .user-profile { display: flex; align-items: center; gap: 8px; background: #18181b; padding: 6px 12px; border-radius: 20px; border: 1px solid #27272a; cursor: pointer; font-size: 14px; }
+    .avatar { width: 24px; height: 24px; border-radius: 50%; background: #4f46e5; }
+    
+    .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .dash-title { font-size: 28px; font-weight: 700; }
+    .dash-actions { display: flex; gap: 12px; }
+    .btn-refresh { background: #18181b; color: #fff; border: 1px solid #27272a; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+    .btn-create { background: #6366f1; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+    /* STATS CARDS */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
+    .stat-card { background: #121215; border: 1px solid #27272a; padding: 20px; border-radius: 12px; }
+    .stat-card p { font-size: 13px; color: #a1a1aa; margin-bottom: 10px; }
+    .stat-card h2 { font-size: 32px; font-weight: 700; }
+
+    /* SUBMISSIONS LIST */
+    .submissions-container { background: #121215; border: 1px solid #27272a; border-radius: 12px; padding: 20px; }
+    .submissions-container h3 { font-size: 16px; margin-bottom: 16px; font-weight: 600; }
+    .sub-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #1f1f23; }
+    .sub-item:last-child { border-bottom: none; }
+    .sub-info h4 { font-size: 15px; margin-bottom: 4px; }
+    .sub-meta { font-size: 12px; color: #a1a1aa; display: flex; gap: 8px; align-items: center; }
+    .sub-badge { background: #27272a; padding: 2px 8px; border-radius: 4px; color: #d4d4d8; font-size: 11px; }
+
+    /* MODAL POPUP */
+    .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; }
+    .modal-content { background: #ffffff; color: #111; padding: 30px; border-radius: 12px; width: 320px; text-align: center; }
+    .modal-content input { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 6px; }
+    .modal-content button { width: 100%; padding: 10px; background: #3b82f6; color: white; border: none; border-radius: 6px; margin-top: 10px; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LANDING PAGE VIEW -->
+  <div id="landingView" class="light-theme">
+    <header>
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 13-10 5L2 13"/><path d="m22 6-10 5L2 6l10-5z"/><path d="M12 22V18"/></svg>
+        </div>
+        <span class="logo-text">PROFESSOR</span>
+      </div>
+      <div class="nav-buttons">
+        <button class="login-btn" onclick="openModal('login')">Log in</button>
+        <button class="signup-btn" onclick="openModal('signup')">Sign up</button>
+      </div>
+    </header>
+
+    <main class="hero-section">
+      <h1 class="hero-title">Forms that<br>actually land<br>in your inbox.</h1>
+      <p class="hero-subtitle">A professional form builder that uses your own SMTP settings.</p>
+      <button class="btn-primary" onclick="openModal('signup')">Start building for free</button>
+    </main>
+  </div>
+
+  <!-- 2. DASHBOARD PAGE VIEW (AFTER SIGNUP/LOGIN) -->
+  <div id="dashboardView">
+    <nav class="dash-nav">
+      <div class="dash-left">
+        <div class="logo-container">
+          <div class="logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 13-10 5L2 13"/><path d="m22 6-10 5L2 6l10-5z"/><path d="M12 22V18"/></svg>
+          </div>
+          <span class="logo-text" style="font-size: 16px;">PROFESSOR</span>
+        </div>
+        <div class="dash-links">
+          <span class="active">Dashboard</span>
+          <span>Forms</span>
+        </div>
+      </div>
+      <div class="dash-right">
+        <div class="user-profile" onclick="logout()">
+          <div class="avatar"></div>
+          <span id="userName">Sophia bush</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dash-header">
+      <h1 class="dash-title">Dashboard</h1>
+      <div class="dash-actions">
+        <button class="btn-refresh">↻ Refresh</button>
+        <button class="btn-create">Create Form</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <p>Total Forms</p>
+        <h2>8</h2>
+      </div>
+      <div class="stat-card">
+        <p>Total Submissions</p>
+        <h2>21</h2>
+      </div>
+    </div>
+
+    <!-- RECENT SUBMISSIONS -->
+    <div class="submissions-container">
+      <h3>Recent Submissions</h3>
+      
+      <div class="sub-item">
+        <div class="sub-info">
+          <h4>()</h4>
+          <div class="sub-meta"><span class="sub-badge">Stone</span> • Aug 27, 2026 at 10:37 PM</div>
+        </div>
+        <span>&rarr;</span>
+      </div>
+
+      <div class="sub-item">
+        <div class="sub-info">
+          <h4>35675446 ()</h4>
+          <div class="sub-meta"><span class="sub-badge">Stone</span> • Aug 27, 2026 at 10:37 PM</div>
+        </div>
+        <span>&rarr;</span>
+      </div>
+
+      <div class="sub-item">
+        <div class="sub-info">
+          <h4>35675446 ()</h4>
+          <div class="sub-meta"><span class="sub-badge">Rashid</span> • Aug 27, 2026 at 1:58 PM</div>
+        </div>
+        <span>&rarr;</span>
+      </div>
+
+      <div class="sub-item">
+        <div class="sub-info">
+          <h4>987654323456789 ()</h4>
+          <div class="sub-meta"><span class="sub-badge">Ruhi</span> • Aug 26, 2026 at 6:11 PM</div>
+        </div>
+        <span>&rarr;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH POPUP MODAL -->
+  <div class="modal" id="authModal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Account Access</h3>
+      <input type="email" id="emailInput" placeholder="Enter Email" required>
+      <input type="password" id="passInput" placeholder="Password" required>
+      <button onclick="submitAuth()">Continue to Dashboard</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal(type) {
+      document.getElementById('authModal').style.display = 'flex';
+    }
+
+    function submitAuth() {
+      const email = document.getElementById('emailInput').value;
+      if (!email) {
+        alert("Enter email address!");
+        return;
+      }
+      
+      // Update User Name from email
+      document.getElementById('userName').innerText = email.split('@')[0];
+      
+      // Close Modal & Switch View
+      document.getElementById('authModal').style.display = 'none';
+      document.getElementById('landingView').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+    }
+
+    function logout() {
+      document.getElementById('dashboardView').style.display = 'none';
+      document.getElementById('landingView').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
